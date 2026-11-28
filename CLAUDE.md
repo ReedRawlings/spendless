@@ -29,7 +29,7 @@ SpendLess is an iOS app that helps users overcome compulsive shopping by blockin
 | Swift | 5.0 language mode |
 | Product IDs | `unshop_pro_monthly` ($2.99/month), `unshop_pro_annual` ($19.99/year), each with a 7-day free trial intro offer — `AppConstants.ProductIdentifiers`. Prices and trial live in App Store Connect only; the paywall reads them from StoreKit. |
 | URL scheme | `unshop://` (not registered in Info.plist; used internally by widgets and notifications) |
-| Privacy/Terms URLs | `https://yourfutureself.is/privacy`, `https://yourfutureself.is/terms`; support `mailto:support@spendless.app` (SettingsView, still the SpendLess address — owner to decide) |
+| Privacy/Terms URLs | `https://yourfutureself.is/privacy`, `https://yourfutureself.is/terms`; support `mailto:support@yourfutureself.is` (SettingsView; owner decision 2026-11-28, mailbox still to be created) |
 | Targets / scheme / folders | Still named `SpendLess` (internal only; renaming targets is churn with no user-visible effect) |
 
 Old SpendLess IDs (live app, do not reuse in this repo): `Future-Selves.SpendLess*`, `group.com.spendless.data`, `monthly_699_4daytrial`, `monthly_1999_4daytrial`.

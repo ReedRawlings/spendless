@@ -190,7 +190,7 @@ We encourage you to review this Privacy Policy periodically.
 
 If you have questions or concerns about this Privacy Policy, please contact us:
 
-**Email:** [support@spendless.app](mailto:support@spendless.app)
+**Email:** [support@yourfutureself.is](mailto:support@yourfutureself.is)
 
 **Website:** [https://yourfutureself.is](https://yourfutureself.is)
 

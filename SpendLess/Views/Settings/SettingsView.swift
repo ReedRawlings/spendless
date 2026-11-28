@@ -356,7 +356,7 @@ struct SettingsView: View {
                                 Label("Terms of Service", systemImage: "doc.text")
                             }
 
-                            if let supportURL = URL(string: "mailto:support@spendless.app") {
+                            if let supportURL = URL(string: "mailto:support@yourfutureself.is") {
                                 Link(destination: supportURL) {
                                     Label("Contact Support", systemImage: "envelope")
                                 }

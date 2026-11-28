@@ -8,6 +8,12 @@ _Last reviewed 2026-11-27. App Store Connect, sales and reviews data were not ch
 
 **Version: 1.0 (1)** on every target (a new app record starts its own numbering).
 
+**Owner decisions 2026-11-28:**
+- App Store category: Lifestyle (primary).
+- Free vs Pro: same as SpendLess today. Everything is behind the subscription: onboarding ends on a paywall with no skip, and after onboarding anyone without an active subscription (trial and grace period count as active) gets a full-screen paywall over the whole app. A lapsed user keeps their data on the device, can restore or resubscribe, and can turn off app blocking; nothing else is usable until they resubscribe.
+- Support address: `support@yourfutureself.is`.
+- SpendLess (the old app) stays up with its subscriptions taken off sale, and is removed after the last subscription expires.
+
 **Git:** Unshop work lives on the `unshop` branch. `main` still holds the live SpendLess app; the live commit is tagged `spendless-1.1` (`38467ef`) so a SpendLess hotfix stays possible. The owner decides when `unshop` replaces `main`.
 
 ## Unshop release (2026-11-27, branch `unshop`; builds for the simulator)
@@ -25,12 +31,12 @@ Done in code:
 Needed from the owner before submission:
 1. IDs confirmed 2026-11-27 (see `CLAUDE.md` Store facts). Create the App Store Connect record, both products with the 7-day intro offer, and the App Group.
 2. Request Family Controls (Distribution) for `Future-Selves.Unshop` and its three Screen Time extensions.
-3. A support email for Unshop (Settings still links `support@spendless.app`).
+3. Create the `support@yourfutureself.is` mailbox. Decided 2026-11-28; Settings and the bundled terms/privacy docs already use it.
 4. New app icon. The current one is the SpendLess wallet-and-leaf (an AI-generated PNG with a darker patch in the bottom-right corner). No other image assets carry SpendLess branding.
 5. Publish the terms and privacy pages; make sure the privacy policy names Unshop, MailerLite and Screen Time.
 6. Listing fix: "stays on your iPhone… no tracking" is not fully true while the optional email signup sends the address to MailerLite. Reword, or remove the email signup.
 7. Device test on a real iPhone: shield shows, tapping it leads to the intervention, temporary access re-shields on expiry, widget and Control Center button open the app.
-8. Consider: the onboarding line "Shopping addiction is a dopamine problem… dopamine systems heal" was approved for SpendLess, but Unshop is a fresh App Review submission.
+8. ~~Onboarding dopamine line~~ Decided 2026-11-28: "Shopping addiction is a dopamine problem… dopamine systems heal" stays exactly as it is in Unshop (it passed review before).
 
 ## Blockers to next App Store release (SpendLess, 2026-11-26; superseded by the Unshop section above)
 
@@ -91,7 +97,7 @@ The live listing wasn't checked; confirm the current title, subtitle and keyword
 - Likely keywords: impulse buying, stop shopping, shopping blocker, no buy challenge, spending tracker, save money, mindful spending, shopping addiction (use "habit" wording in the copy), app blocker, screen time.
 - Differentiators: real app blocking through Screen Time; the 7-day waiting list; the "graveyard" of purchases you skipped; NoBuy challenges with a calendar; a Control Center panic button and widget; Shortcuts automations.
 - The NoBuy challenge feature (if it isn't in the live build) suits a "What's New" note and January "no-buy" seasonal promotional text.
-- Category is Lifestyle. Finance could be tested as the secondary category (owner decision).
+- Category: Lifestyle (primary, owner decision 2026-11-28). A secondary category is still open.
 - The privacy policy and terms are at yourfutureself.is. Check that both pages are live, and that the privacy policy names MailerLite and the Screen Time usage.
 
 ## Risks

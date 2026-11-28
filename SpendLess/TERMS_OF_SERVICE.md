@@ -236,7 +236,7 @@ You may not assign your rights under these Terms. We may assign our rights witho
 
 If you have questions about these Terms, please contact us:
 
-**Email:** [support@spendless.app](mailto:support@spendless.app)
+**Email:** [support@yourfutureself.is](mailto:support@yourfutureself.is)
 
 **Website:** [https://yourfutureself.is](https://yourfutureself.is)
 
