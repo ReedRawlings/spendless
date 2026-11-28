@@ -59,7 +59,7 @@ struct SpendLessPaywallView: View {
         return "\(product.displayPrice)/\(period). Auto-renews until cancelled."
     }
 
-    /// e.g. "4 days", or nil if the product has no free trial or this Apple ID already used it
+    /// e.g. "3 days", or nil if the product has no free trial or this Apple ID already used it
     private func freeTrialLength(for product: Product) -> String? {
         guard introOfferEligibility[product.id] == true,
               let offer = product.subscription?.introductoryOffer,

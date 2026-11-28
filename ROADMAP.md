@@ -4,7 +4,7 @@ _Last reviewed 2026-11-27. App Store Connect, sales and reviews data were not ch
 
 ## Status
 
-**Unshop is a new App Store app** (name "Unshop: No Buy Blocker"), not a rename of the live SpendLess app. IDs confirmed by the owner 2026-11-27 (see `CLAUDE.md` Store facts): bundle ID `Future-Selves.Unshop`, App Group `group.Future-Selves.Unshop`, products `unshop_pro_monthly` ($2.99) and `unshop_pro_annual` ($19.99), each with a 7-day free trial set up as the StoreKit intro offer. Listing draft: `../../marketing/brand/unshop-listing-draft-2026-11-27.md`; every feature it names must be in the shipping build.
+**Unshop is a new App Store app** (name "Unshop: No Buy Blocker"), not a rename of the live SpendLess app. IDs confirmed by the owner 2026-11-27 (see `CLAUDE.md` Store facts): bundle ID `Future-Selves.Unshop`, App Group `group.Future-Selves.Unshop`, products `unshop_pro_monthly` ($2.99) and `unshop_pro_annual` ($19.99), each with a 3-day free trial set up as the App Store introductory offer (owner decision 2026-11-28; was 7 days). Subscription-only with the hard paywall. Listing draft: `../../marketing/brand/unshop-listing-draft-2026-11-27.md`; every feature it names must be in the shipping build.
 
 **Version: 1.0 (1)** on every target (a new app record starts its own numbering).
 
@@ -29,7 +29,7 @@ Done in code:
 - `unshop://` is not registered as a URL scheme, and doesn't need to be: widget taps use `widgetURL` (delivered to the containing app), the Control Center button uses an `openAppWhenRun` intent, and notifications pass links through the App Group. The device test should still confirm the widget tap.
 
 Needed from the owner before submission:
-1. IDs confirmed 2026-11-27 (see `CLAUDE.md` Store facts). Create the App Store Connect record, both products with the 7-day intro offer, and the App Group.
+1. IDs confirmed 2026-11-27 (see `CLAUDE.md` Store facts). Create the App Store Connect record, both products with the 3-day free-trial intro offer, and the App Group.
 2. Request Family Controls (Distribution) for `Future-Selves.Unshop` and its three Screen Time extensions.
 3. Create the `support@yourfutureself.is` mailbox. Decided 2026-11-28; Settings and the bundled terms/privacy docs already use it.
 4. New app icon. The current one is the SpendLess wallet-and-leaf (an AI-generated PNG with a darker patch in the bottom-right corner). No other image assets carry SpendLess branding.
