@@ -179,6 +179,12 @@ struct CardStackView: View {
                         .font(SpendLessFont.body)
                         .foregroundStyle(Color.spendLessTextPrimary)
                         .lineSpacing(4)
+
+                    if let source = card.source {
+                        Text("Source: \(source)")
+                            .font(SpendLessFont.caption)
+                            .foregroundStyle(Color.spendLessTextMuted)
+                    }
                 }
                 
                 // Reframe Section

@@ -108,6 +108,27 @@ final class ScreenTimeManager: ScreenTimeManaging {
         store.clearAllSettings()
     }
 
+    // MARK: - Lapsed Subscription
+
+    /// UserDefaults key: true while a lapsed subscriber has turned app blocking off from the
+    /// hard paywall. Persisted so blocking comes back after a relaunch and resubscribe.
+    static let blockingTurnedOffWhileLapsedKey = "screenTime.blockingTurnedOffWhileLapsed"
+
+    /// Called from the lapsed paywall so nobody is stuck with shields they can't manage.
+    func turnOffBlockingWhileLapsed() {
+        removeShields()
+        UserDefaults.standard.set(true, forKey: Self.blockingTurnedOffWhileLapsedKey)
+    }
+
+    /// Called whenever the subscription becomes active (purchase, restore, or a renewal made
+    /// outside the app). Turns blocking back on only if it was turned off while lapsed.
+    func restoreBlockingAfterResubscribeIfNeeded() {
+        let defaults = UserDefaults.standard
+        guard defaults.bool(forKey: Self.blockingTurnedOffWhileLapsedKey) else { return }
+        defaults.set(false, forKey: Self.blockingTurnedOffWhileLapsedKey)
+        restoreShields()
+    }
+
     /// Restore shields from saved selection (for temporary access restoration)
     func restoreShields() {
         guard isAuthorized else { return }

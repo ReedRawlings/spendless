@@ -19,6 +19,8 @@ struct DarkPatternCard: Identifiable, Equatable {
     let cooldownDuration: Int // Days before resurfacing
     let category: String
     let subcategory: String?
+    /// Shown under the explanation. Every number or study named in `explanation` needs one.
+    let source: String?
     
     init(
         id: UUID = UUID(),
@@ -31,7 +33,8 @@ struct DarkPatternCard: Identifiable, Equatable {
         learnedAt: Date? = nil,
         cooldownDuration: Int = 14,
         category: String,
-        subcategory: String? = nil
+        subcategory: String? = nil,
+        source: String? = nil
     ) {
         self.id = id
         self.sortOrder = sortOrder
@@ -44,6 +47,7 @@ struct DarkPatternCard: Identifiable, Equatable {
         self.cooldownDuration = cooldownDuration
         self.category = category
         self.subcategory = subcategory
+        self.source = source
     }
     
     // MARK: - Computed Properties
@@ -157,7 +161,8 @@ extension DarkPatternCard {
         Next time you see a countdown, try refreshing the page or coming back tomorrow. You'll often find the 'expired' deal is miraculously still available.
         """,
         reframe: "What if I refresh this page? Will the timer reset? What if I come back tomorrow?",
-        category: "dark-patterns"
+        category: "dark-patterns",
+        source: "Mathur et al., \"Dark Patterns at Scale,\" Princeton University, 2019"
     )
 
     /// Social Proof Manipulation
@@ -227,7 +232,7 @@ extension DarkPatternCard {
         name: "Your Cart Misses You",
         tactic: "\"You left something behind!\"",
         explanation: """
-        Those 'You left something behind!' emails have 50% higher open rates than regular marketing. That's why sites push you to log in while browsing—so they can follow up with personalized guilt trips, often sweetened with 'limited time' discounts.
+        Those 'You left something behind!' emails exist because they work. That's why sites push you to log in while browsing—so they can follow up with personalized guilt trips, often sweetened with 'limited time' discounts.
         Your abandoned cart is their open opportunity. They'll email you, show you retargeted ads, and create a sense of unfinished business that nags at your brain.
         The best defense? Browse logged out, or regularly clear your cart. An empty cart can't miss you.
         """,
@@ -242,7 +247,7 @@ extension DarkPatternCard {
         name: "How Shein Hooks You",
         tactic: "\"New styles added every day!\"",
         explanation: """
-        Fast fashion giant Shein deploys 18 of 20 known dark patterns—and they're likely inventing new ones. Infinite scroll, gamified discounts, flash sales, points systems, push notifications: it's a masterclass in manipulation.
+        Fast fashion apps like Shein stack many dark patterns at once. Infinite scroll, gamified discounts, flash sales, points systems, push notifications: it's a masterclass in manipulation.
         If you ever feel pulled back to your cart by invisible forces, that's not weakness. That's a billion-dollar manipulation machine doing exactly what it was designed to do.
         The more patterns stacked together, the harder they are to resist. Awareness is your first line of defense.
         """,
@@ -259,12 +264,13 @@ extension DarkPatternCard {
         name: "Your Brain on Shopping",
         tactic: "\"I just get such a rush when I buy things\"",
         explanation: """
-        Impulsive shopping isn't a character flaw—it's brain chemistry. MRI studies show shopping activates the same dopamine pathways as gambling and substance use.
-        The rush you feel browsing for deals? It's the same neurological response that makes those activities addictive. Your brain literally can't tell the difference between finding a 'great deal' and winning at slots.
+        Impulsive shopping isn't a character flaw—it's how your brain's reward system works. In one brain-scan study, seeing a product people wanted lit up the nucleus accumbens, part of the dopamine reward system that also responds to things like money and food.
+        The rush you feel browsing for deals? That's your brain anticipating a reward, before you've bought anything.
         Understanding this isn't an excuse; it's the first step to building better defenses. You're not fighting a moral failing—you're managing a neurological response.
         """,
         reframe: "This rush is just dopamine. It will pass. What do I actually need?",
-        category: "psychological-mechanisms"
+        category: "psychological-mechanisms",
+        source: "Knutson et al., \"Neural Predictors of Purchases,\" Neuron, 2007"
     )
 
 /// The Anticipation High
@@ -319,7 +325,7 @@ extension DarkPatternCard {
         name: "The Boredom Buy",
         tactic: "\"I'm just browsing to kill time\"",
         explanation: """
-        Boredom is the #1 shopping trigger in recovery communities. When your brain is understimulated, it seeks novelty—and nothing delivers novelty like browsing new products.
+        Boredom is a common shopping trigger. When your brain is understimulated, it seeks novelty—and nothing delivers novelty like browsing new products.
         But shopping doesn't cure boredom; it distracts from it temporarily while creating new problems. The packages arrive, the novelty fades, and you're bored again—just with less money.
         The fix? Recognize boredom for what it is and redirect to something that actually satisfies without emptying your wallet.
         """,
@@ -334,7 +340,7 @@ extension DarkPatternCard {
         name: "The \"I Deserve This\" Trap",
         tactic: "\"I worked hard, I've earned it\"",
         explanation: """
-        After a hard day or a big win, 'I deserve this' feels like self-care. But 80% of compulsive shoppers report buying to improve their mood.
+        After a hard day or a big win, 'I deserve this' feels like self-care. But many people who struggle with shopping say they buy to lift their mood.
         The problem? The mood boost is temporary, but the credit card bill is permanent. You're rewarding yourself with a future problem.
         You do deserve good things—including financial peace, a clutter-free home, and freedom from buyer's remorse. Those rewards just don't come in packages.
         """,
@@ -349,7 +355,7 @@ extension DarkPatternCard {
         name: "Keeping Up With the Feed",
         tactic: "\"Everyone has this except me\"",
         explanation: """
-        48% of millennials admit spending money they don't have to keep up with peers. Social media turns this into overdrive—you're not just comparing yourself to friends, but to curated highlight reels from thousands of strangers.
+        Spending to keep up with the people around you is nothing new. Social media turns it into overdrive—you're not just comparing yourself to friends, but to curated highlight reels from thousands of strangers.
         Their 'hauls' aren't your reality, and their debt isn't visible in the photos. You're comparing your behind-the-scenes to everyone else's highlight reel.
         The feed never stops, which means 'keeping up' is impossible by design. The only winning move is to stop playing.
         """,
@@ -396,12 +402,13 @@ extension DarkPatternCard {
         name: "The Endowment Effect",
         tactic: "\"But I already put it in my cart\"",
         explanation: """
-        Once you own something—or even just put it in your cart—you value it 2-3x more than before. Psychological ownership kicks in before you've paid a cent.
+        Once something feels like yours, you value it more. In a classic study, people given a coffee mug asked about twice as much to sell it as others would pay to buy one. Researchers think a similar sense of ownership can start before you've paid a cent.
         This is why 'try before you buy,' virtual try-ons, and 'hold this item' features are so effective. The moment you picture yourself with it, letting go feels like loss.
         Retailers count on this. Your cart isn't a holding area—it's a commitment device designed to make you feel like you already own those items.
         """,
         reframe: "I don't own this yet. Removing it from my cart isn't losing something—it's keeping my money.",
-        category: "behavioral-psychology"
+        category: "behavioral-psychology",
+        source: "Kahneman, Knetsch & Thaler, Journal of Political Economy, 1990"
     )
 
 /// The IKEA Effect
@@ -456,12 +463,13 @@ extension DarkPatternCard {
         name: "The Paradox of Choice",
         tactic: "\"I've been researching for hours and still can't decide\"",
         explanation: """
-        More options should mean better decisions, right? Wrong. In a famous study, shoppers shown 6 jam varieties bought at 10x the rate of those shown 24.
+        More options should mean better decisions, right? Wrong. In a famous study, shoppers who saw 6 jams were about 10 times more likely to buy than those who saw 24 (30% vs 3%). Later studies haven't always found the same effect, so it isn't settled how strong it is.
         Too many choices overwhelm us—and overwhelmed shoppers either freeze or grab something impulsively just to escape the decision fatigue. Either way, you lose.
         Limit your options intentionally. Pick one store, one brand, one price range. Constraints liberate you from endless comparison.
         """,
         reframe: "Am I still deciding, or am I just overwhelmed? Can I limit my options on purpose?",
-        category: "behavioral-psychology"
+        category: "behavioral-psychology",
+        source: "Iyengar & Lepper, Journal of Personality and Social Psychology, 2000; Scheibehenne et al., Journal of Consumer Research, 2010"
     )
 
 /// The Peak-End Rule
@@ -488,7 +496,7 @@ extension DarkPatternCard {
         name: "TikTok Made Me Buy It",
         tactic: "\"Everyone on TikTok is obsessed with this\"",
         explanation: """
-        67% of TikTok users report buying products they weren't planning to buy. The platform isn't just entertainment—it's a frictionless shopping funnel disguised as a social app.
+        TikTok makes it easy to buy things you weren't planning to buy. The platform isn't just entertainment—it's a frictionless shopping funnel disguised as a social app.
         When everyone you follow is 'obsessed' with something, your brain stops asking if you need it. The algorithm shows you what sells, not what's best for you.
         That viral product wasn't discovered—it was promoted. Often by paid influencers who get it free or earn commission on every sale.
         """,
@@ -503,7 +511,7 @@ extension DarkPatternCard {
         name: "FOMO Is Manufactured",
         tactic: "\"I'll miss out if I don't buy now\"",
         explanation: """
-        FOMO isn't a personal failing—it's an engineered response. 60% of shoppers admit to FOMO-driven purchases, and countdown timers boost conversion rates by 147%.
+        FOMO isn't a personal failing—it's an engineered response. Countdown timers, 'almost gone' badges and 'people are viewing this' pop-ups are built to make you feel it.
         That panic you feel when a 'deal' is ending? A designer put it there on purpose. Fear of missing out is manufactured by combining urgency, scarcity, and social proof.
         Real opportunities don't need to manufacture panic. If you feel rushed, that's a red flag, not a reason to buy faster.
         """,
@@ -511,14 +519,14 @@ extension DarkPatternCard {
         category: "digital-wellness"
     )
 
-/// The 23-Minute Cost
+/// The Cost of a Ping
     static let twentyThreeMinuteCost = DarkPatternCard(
         sortOrder: 3,
         icon: "🔔",
-        name: "The 23-Minute Cost",
+        name: "The Cost of a Ping",
         tactic: "\"I just got a notification about a flash sale\"",
         explanation: """
-        It takes 23 minutes to regain full focus after an interruption. That push notification about a flash sale isn't just annoying—it's a calculated attempt to break your concentration and redirect your attention toward spending.
+        After an interruption, it can take a while to get your focus back. That push notification about a flash sale isn't just annoying—it's a calculated attempt to break your concentration and redirect your attention toward spending.
         Every ping is an invitation to impulse buy. Retailers know that catching you off-guard makes you more likely to purchase without thinking.
         Turn off shopping notifications entirely. If a sale is worth it, it'll still be there when you intentionally check.
         """,
@@ -535,7 +543,7 @@ extension DarkPatternCard {
         name: "ADHD and Dopamine Deficit",
         tactic: "\"I just can't resist a good deal\"",
         explanation: """
-        ADHD brains have lower baseline dopamine, making the instant reward of shopping especially appealing. People with ADHD are 4x more likely to impulse shop.
+        ADHD is linked to differences in the brain's dopamine and reward system, which can make the instant reward of shopping especially appealing. Many people with ADHD say impulse buying is a struggle.
         This isn't about willpower—it's neurochemistry. Your brain is hungrier for dopamine hits, and shopping delivers them fast and reliably.
         Knowing this helps you build systems instead of relying on self-control alone. External guardrails work better than internal resistance when your brain is wired this way.
         """,
@@ -582,7 +590,7 @@ extension DarkPatternCard {
         name: "Urge Surfing",
         tactic: "\"I can't stop thinking about buying this\"",
         explanation: """
-        Shopping urges feel overwhelming, but they follow a predictable pattern: rise, peak, fade. Most subside within 20-30 minutes if you don't act on them.
+        Shopping urges feel overwhelming, but they tend to follow a pattern: rise, peak, fade. If you don't act on them, they usually pass.
         'Urge surfing' means observing the craving without fighting it—ride the wave and it will pass. Resistance often intensifies urges; observation lets them dissolve naturally.
         Set a timer for 30 minutes. Notice the urge, acknowledge it, but don't act. Watch what happens. The wave always breaks.
         """,

@@ -22,7 +22,8 @@ struct SpendLessPaywallView: View {
     var isLapsed: Bool = false
 
     @State private var showTurnOffBlockingConfirm = false
-    @State private var blockingTurnedOff = false
+    /// Persisted: survives a relaunch, so resubscribing later still turns blocking back on
+    @AppStorage(ScreenTimeManager.blockingTurnedOffWhileLapsedKey) private var blockingTurnedOff = false
 
     @State private var products: [Product] = []
     @State private var selectedProduct: Product?
@@ -137,6 +138,31 @@ struct SpendLessPaywallView: View {
                         .opacity(benefitsVisible ? 1 : 0)
                         .offset(y: benefitsVisible ? 0 : 20)
                         
+                        // Products didn't load (offline, App Store hiccup): offer a retry instead of a dead end.
+                        // Restore Purchases and the legal links below stay available.
+                        if products.isEmpty {
+                            VStack(spacing: SpendLessSpacing.md) {
+                                Image(systemName: "wifi.exclamationmark")
+                                    .font(.system(size: 28))
+                                    .foregroundStyle(Color.spendLessTextMuted)
+                                Text("We couldn't load the subscription options.")
+                                    .font(SpendLessFont.headline)
+                                    .foregroundStyle(Color.spendLessTextPrimary)
+                                    .multilineTextAlignment(.center)
+                                Text("Check your internet connection and try again. If you already subscribe, tap Restore Purchases.")
+                                    .font(SpendLessFont.callout)
+                                    .foregroundStyle(Color.spendLessTextSecondary)
+                                    .multilineTextAlignment(.center)
+                                PrimaryButton("Try Again", icon: "arrow.clockwise") {
+                                    Task { await loadProducts() }
+                                }
+                            }
+                            .padding(SpendLessSpacing.lg)
+                            .background(Color.spendLessCardBackground)
+                            .clipShape(RoundedRectangle(cornerRadius: SpendLessRadius.lg))
+                            .padding(.horizontal, SpendLessSpacing.lg)
+                        }
+
                         // Subscription options
                         VStack(spacing: SpendLessSpacing.sm) {
                             ForEach(products.sorted { $0.price > $1.price }, id: \.id) { product in
@@ -168,7 +194,8 @@ struct SpendLessPaywallView: View {
                                 .padding(.horizontal, SpendLessSpacing.lg)
                         }
                         
-                        // CTA Button
+                        // CTA Button (hidden until there's something to buy)
+                        if !products.isEmpty {
                         VStack(spacing: SpendLessSpacing.md) {
                             PrimaryButton(
                                 isPurchasing ? "Processing..." : ctaButtonText,
@@ -189,7 +216,8 @@ struct SpendLessPaywallView: View {
                         }
                         .opacity(buttonVisible ? 1 : 0)
                         .offset(y: buttonVisible ? 0 : 20)
-                        
+                        }
+
                         // Footer
                         VStack(spacing: SpendLessSpacing.sm) {
                             Button {
@@ -249,8 +277,7 @@ struct SpendLessPaywallView: View {
             titleVisibility: .visible
         ) {
             Button("Turn Off Blocking", role: .destructive) {
-                ScreenTimeManager.shared.removeShields()
-                blockingTurnedOff = true
+                ScreenTimeManager.shared.turnOffBlockingWhileLapsed()
             }
         } message: {
             Text("Your shopping apps will open normally. Your goals and history stay saved.")
@@ -260,6 +287,8 @@ struct SpendLessPaywallView: View {
     // MARK: - Actions
     
     private func loadProducts() async {
+        isLoading = true
+        errorMessage = nil
         do {
             products = try await subscriptionService.getAvailableProducts()
             for product in products {
@@ -270,7 +299,9 @@ struct SpendLessPaywallView: View {
                 ?? products.first
             isLoading = false
         } catch {
-            errorMessage = "Unable to load subscription options"
+            // The retry card explains this; no separate error line needed
+            products = []
+            selectedProduct = nil
             isLoading = false
         }
     }
@@ -338,10 +369,9 @@ struct SpendLessPaywallView: View {
 
     /// Handle completion - uses onComplete callback for onboarding, dismiss() for settings
     private func handleCompletion() {
-        if isLapsed && blockingTurnedOff {
-            // They turned blocking off while lapsed; resubscribing turns it back on
-            ScreenTimeManager.shared.restoreShields()
-        }
+        // If they turned blocking off while lapsed, resubscribing turns it back on.
+        // RootView also does this whenever the subscription becomes active.
+        ScreenTimeManager.shared.restoreBlockingAfterResubscribeIfNeeded()
         if let onComplete {
             onComplete()
         } else {

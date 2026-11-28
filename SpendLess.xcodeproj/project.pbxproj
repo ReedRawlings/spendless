@@ -111,6 +111,25 @@
 			);
 			target = 744B6C352EDE2B2800804AB6 /* ShieldActionExtension */;
 		};
+		74A1D0012F00000000C0FFEE /* Exceptions for "SpendLess" folder in "SpendLess" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				AppleIntelligenceFeatures.md,
+				"Extensions/EXTENSION_SETUP.md",
+				FAMILY_CONTROLS_SETUP.md,
+				LAUNCH_GUIDE.md,
+				PAYWALL_USAGE.md,
+				PRIVACY_POLICY.md,
+				REMAINING_TASKS_PRIORITY.md,
+				TERMS_OF_SERVICE.md,
+				TOOLS_V2_IMPLEMENTATION_COMPLETE.md,
+				agents.md,
+				designdoc.md,
+				implementationplan.md,
+				onboardingrework.md,
+			);
+			target = 744B6B912EDD59E600804AB6 /* SpendLess */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -124,6 +143,9 @@
 		};
 		744B6B942EDD59E600804AB6 /* SpendLess */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				74A1D0012F00000000C0FFEE /* Exceptions for "SpendLess" folder in "SpendLess" target */,
+			);
 			path = SpendLess;
 			sourceTree = "<group>";
 		};

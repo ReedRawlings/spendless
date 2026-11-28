@@ -205,6 +205,12 @@ struct RootView: View {
         }
         .animation(.easeInOut(duration: 0.3), value: interventionManager.isShowingIntervention)
         .animation(.easeInOut(duration: 0.3), value: isLockedOut)
+        .onChange(of: subscriptionService.subscriptionStatus, initial: true) { _, newStatus in
+            // Covers a resubscribe from the paywall, a restore, or a renewal made outside the app
+            if newStatus == .subscribed || newStatus == .trial {
+                ScreenTimeManager.shared.restoreBlockingAfterResubscribeIfNeeded()
+            }
+        }
         .sheet(isPresented: $showPaywall) {
             SpendLessPaywallView()
         }

@@ -35,11 +35,12 @@ struct OnboardingPermissionView: View {
                     VStack(alignment: .leading, spacing: SpendLessSpacing.sm) {
                         featureRow(icon: "checkmark.circle.fill", text: "Block apps you choose")
                         featureRow(icon: "checkmark.circle.fill", text: "Show you when you're tempted")
-                        featureRow(icon: "checkmark.circle.fill", text: "Keep your data 100% private")
+                        featureRow(icon: "checkmark.circle.fill", text: "Keep your shopping data on your iPhone")
                     }
                     .padding(.top, SpendLessSpacing.sm)
 
-                    Text("Your browsing stays on your device. We never see what you buy.")
+                    // Must match PrivacyInfo.xcprivacy: the only data collected is an optional email address.
+                    Text("Your browsing stays on your device. We never see what you buy. The only thing we ever collect is an email address, and only if you choose to give one.")
                         .font(SpendLessFont.caption)
                         .foregroundStyle(Color.spendLessTextMuted)
                         .multilineTextAlignment(.center)

@@ -347,17 +347,13 @@ struct SettingsView: View {
                                 Label("How Unshop Works", systemImage: "questionmark.circle")
                             }
                             
-                            // TODO: Update these URLs before release
-                            if let privacyURL = URL(string: "https://yourfutureself.is/privacy") {
-                                Link(destination: privacyURL) {
-                                    Label("Privacy Policy", systemImage: "lock.shield")
-                                }
+                            // Same URLs as the paywall (AppConstants.LegalURLs)
+                            Link(destination: AppConstants.LegalURLs.privacyPolicy) {
+                                Label("Privacy Policy", systemImage: "lock.shield")
                             }
 
-                            if let termsURL = URL(string: "https://yourfutureself.is/terms") {
-                                Link(destination: termsURL) {
-                                    Label("Terms of Service", systemImage: "doc.text")
-                                }
+                            Link(destination: AppConstants.LegalURLs.termsOfUse) {
+                                Label("Terms of Service", systemImage: "doc.text")
                             }
 
                             if let supportURL = URL(string: "mailto:support@spendless.app") {
