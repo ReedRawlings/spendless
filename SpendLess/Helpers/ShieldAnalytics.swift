@@ -17,7 +17,7 @@ final class ShieldAnalytics {
     
     // MARK: - App Group
     
-    private let appGroupID = "group.com.spendless.data"
+    private let appGroupID = "group.Future-Selves.Unshop"
     private var sharedDefaults: UserDefaults? {
         return UserDefaults(suiteName: appGroupID)
     }

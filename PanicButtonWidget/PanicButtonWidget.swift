@@ -12,7 +12,7 @@ import SwiftUI
 // MARK: - App Group Keys
 
 private enum WidgetDataKeys {
-    static let suiteName = "group.com.spendless.data"
+    static let suiteName = "group.Future-Selves.Unshop"
     static let futureLetterText = "futureLetterText"
     static let goalName = "goalName"
     static let goalProgress = "goalProgress"
@@ -566,7 +566,7 @@ struct PanicButtonWidgetEntryView: View {
                 SmallWidgetView(entry: entry)
             }
         }
-        .widgetURL(URL(string: "spendless://panic"))
+        .widgetURL(URL(string: "unshop://panic"))
     }
 }
 

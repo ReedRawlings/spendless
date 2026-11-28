@@ -152,25 +152,24 @@ class SubscriptionService {
 
                 // Check if this is one of our subscription products
                 if AppConstants.ProductIdentifiers.all.contains(transaction.productID) {
-                    // Check if subscription is still active (not expired)
-                    if let expiration = transaction.expirationDate {
-                        if expiration > Date() {
-                            foundActiveSubscription = true
-                            foundExpirationDate = expiration
-                            foundProductID = transaction.productID
+                    // currentEntitlements only yields subscriptions that currently grant access,
+                    // including Billing Grace Period (where expirationDate can already be in the past).
+                    // So trust the entitlement itself rather than comparing expirationDate to now,
+                    // which would lock out grace-period users.
+                    if transaction.revocationDate == nil {
+                        foundActiveSubscription = true
+                        foundExpirationDate = transaction.expirationDate
+                        foundProductID = transaction.productID
 
-                            // Check if in trial period using the offer property (iOS 17.2+)
-                            if let offer = transaction.offer {
-                                if offer.type == .introductory {
-                                    foundIsInTrial = true
-                                }
-                            }
+                        // Check if in trial period using the offer property (iOS 17.2+)
+                        if transaction.offer?.type == .introductory {
+                            foundIsInTrial = true
+                        }
 
-                            // Keep track of the latest transaction
-                            if latestTransaction == nil ||
-                               (transaction.purchaseDate > latestTransaction!.purchaseDate) {
-                                latestTransaction = transaction
-                            }
+                        // Keep track of the latest transaction
+                        if latestTransaction == nil ||
+                           (transaction.purchaseDate > latestTransaction!.purchaseDate) {
+                            latestTransaction = transaction
                         }
                     }
                 }
@@ -255,8 +254,8 @@ class SubscriptionService {
 
                 // Check if this is one of our subscription products
                 if AppConstants.ProductIdentifiers.all.contains(transaction.productID) {
-                    // Check if still active
-                    if let expiration = transaction.expirationDate, expiration > Date() {
+                    // Entitlements here are already active (incl. grace period); see checkSubscriptionStatus
+                    if transaction.revocationDate == nil {
                         foundActiveSubscription = true
                     }
                 }

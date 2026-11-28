@@ -27,8 +27,10 @@ struct OnboardingWelcomeView: View {
                 Spacer()
 
                 // Illustration
+                // Flexible height: on small screens the illustration shrinks instead of
+                // squeezing the headline into "Your impulse shopping..."
                 LottieAnimationView(animationName: "cart")
-                    .frame(height: 300)
+                    .frame(minHeight: 160, maxHeight: 300)
                     .opacity(iconVisible ? 1 : 0)
                     .scaleEffect(iconVisible ? 1 : 0.8)
                     .animation(.spring(response: 0.5, dampingFraction: 0.7), value: iconVisible)
@@ -50,6 +52,8 @@ struct OnboardingWelcomeView: View {
                         .offset(y: subtitleVisible ? 0 : 10)
                         .animation(.easeOut(duration: 0.4), value: subtitleVisible)
                 }
+                .fixedSize(horizontal: false, vertical: true)
+                .layoutPriority(1)
                 .padding(.horizontal, SpendLessSpacing.lg)
 
                 Spacer()

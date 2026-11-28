@@ -32,6 +32,10 @@ struct SpendLessApp: App {
             UserProfile.self,
             NoBuyChallenge.self,
             NoBuyDayEntry.self,
+            // Added in 1.1: queried by DashboardView and saved by the Spending Audit tool.
+            // New entities are a safe lightweight migration for existing stores.
+            SpendingAudit.self,
+            AuditItem.self,
         ])
 
         let modelConfiguration = ModelConfiguration(
@@ -108,7 +112,7 @@ struct SpendLessApp: App {
     // MARK: - Deep Linking
     
     private func handleDeepLink(_ url: URL) {
-        guard url.scheme == "spendless" else { return }
+        guard url.scheme == "unshop" else { return }
         
         switch url.host {
         case "addToWaitingList":
@@ -125,7 +129,7 @@ struct SpendLessApp: App {
             appState.pendingDeepLink = "panicButton"
             
         case "intervention":
-            // Handle intervention deep link: spendless://intervention?type=breathing
+            // Handle intervention deep link: unshop://intervention?type=breathing
             let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
             let typeString = components?.queryItems?.first(where: { $0.name == "type" })?.value ?? "full"
             let appName = components?.queryItems?.first(where: { $0.name == "app" })?.value
@@ -140,7 +144,7 @@ struct SpendLessApp: App {
             appState.pendingDeepLink = "dashboard"
             
         case "waitinglist":
-            // Navigate to waiting list with specific item: spendless://waitinglist/{itemID}
+            // Navigate to waiting list with specific item: unshop://waitinglist/{itemID}
             // Extract item ID from path
             let pathComponents = url.pathComponents.filter { $0 != "/" }
             if let itemIDString = pathComponents.first {
@@ -166,7 +170,13 @@ struct RootView: View {
     
     /// State for showing paywall
     @State private var showPaywall = false
-    
+
+    /// Hard paywall: onboarding is done, and StoreKit has confirmed there is no active entitlement.
+    /// `.unknown` (before the first check finishes) never locks, so subscribers don't see a flash.
+    private var isLockedOut: Bool {
+        appState.hasCompletedOnboarding && subscriptionService.subscriptionStatus == .notSubscribed
+    }
+
     var body: some View {
         ZStack {
             Group {
@@ -184,8 +194,17 @@ struct RootView: View {
                     .transition(.opacity)
                     .zIndex(100)
             }
+
+            // Hard paywall for lapsed subscribers: covers everything, no close button.
+            // Disappears on its own once a purchase or restore updates subscriptionStatus.
+            if isLockedOut {
+                SpendLessPaywallView(onComplete: {}, isLapsed: true)
+                    .transition(.opacity)
+                    .zIndex(200)
+            }
         }
         .animation(.easeInOut(duration: 0.3), value: interventionManager.isShowingIntervention)
+        .animation(.easeInOut(duration: 0.3), value: isLockedOut)
         .sheet(isPresented: $showPaywall) {
             SpendLessPaywallView()
         }
@@ -210,6 +229,11 @@ struct RootView: View {
         }
         .onChange(of: scenePhase) { oldPhase, newPhase in
             if newPhase == .active {
+                // Re-check the subscription so a lapse while backgrounded shows the hard paywall
+                if appState.hasCompletedOnboarding {
+                    Task { await subscriptionService.checkSubscriptionStatus() }
+                }
+
                 // Check for pending interventions when app becomes active
                 interventionManager.checkForPendingIntervention()
                 
@@ -299,7 +323,7 @@ struct RootView: View {
     // MARK: - Deep Link Handling (in RootView)
     
     private func handleDeepLink(_ url: URL) {
-        guard url.scheme == "spendless" else { return }
+        guard url.scheme == "unshop" else { return }
         
         switch url.host {
         case "addToWaitingList":
@@ -316,7 +340,7 @@ struct RootView: View {
             appState.pendingDeepLink = "panicButton"
             
         case "intervention":
-            // Handle intervention deep link: spendless://intervention?type=breathing
+            // Handle intervention deep link: unshop://intervention?type=breathing
             let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
             let typeString = components?.queryItems?.first(where: { $0.name == "type" })?.value ?? "full"
             let appName = components?.queryItems?.first(where: { $0.name == "app" })?.value
@@ -331,7 +355,7 @@ struct RootView: View {
             appState.pendingDeepLink = "dashboard"
             
         case "waitinglist":
-            // Navigate to waiting list with specific item: spendless://waitinglist/{itemID}
+            // Navigate to waiting list with specific item: unshop://waitinglist/{itemID}
             // Extract item ID from path
             let pathComponents = url.pathComponents.filter { $0 != "/" }
             if let itemIDString = pathComponents.first {

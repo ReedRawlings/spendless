@@ -13,5 +13,6 @@ struct PanicButtonWidgetBundle: WidgetBundle {
     var body: some Widget {
         PanicButtonWidget()
         PanicButtonWidgetControl()
+        TemporaryAccessActivityWidget()
     }
 }

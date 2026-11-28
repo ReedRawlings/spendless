@@ -344,7 +344,7 @@ struct SettingsView: View {
                             NavigationLink {
                                 HowItWorksView()
                             } label: {
-                                Label("How SpendLess Works", systemImage: "questionmark.circle")
+                                Label("How Unshop Works", systemImage: "questionmark.circle")
                             }
                             
                             // TODO: Update these URLs before release
@@ -510,7 +510,7 @@ struct SettingsView: View {
         }
         
         // Save to temporary file and share
-        let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent("spendless-analytics-\(Date().timeIntervalSince1970).json")
+        let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent("unshop-analytics-\(Date().timeIntervalSince1970).json")
         
         do {
             try data.write(to: tempURL)

@@ -19,7 +19,7 @@ nonisolated class DeviceActivityMonitorExtension: DeviceActivityMonitor {
     let store = ManagedSettingsStore()
     
     // App group for shared data
-    let sharedDefaults = UserDefaults(suiteName: "group.com.spendless.data")
+    let sharedDefaults = UserDefaults(suiteName: "group.Future-Selves.Unshop")
     
     // MARK: - Schedule Events
     

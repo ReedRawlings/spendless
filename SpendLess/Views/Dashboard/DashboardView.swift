@@ -379,7 +379,7 @@ struct DashboardView: View {
                     }
                 }
             }
-            .navigationTitle("SpendLess")
+            .navigationTitle("Unshop")
             .navigationBarTitleDisplayMode(.inline)
             .onAppear {
                 checkAnniversaries()

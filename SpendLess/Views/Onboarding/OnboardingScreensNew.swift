@@ -22,12 +22,18 @@ struct AboutYouView: View {
         }
     }
 
+    // The content is taller than small screens (iPhone SE, mini, Zoomed display, large text).
+    // It scrolls, and Continue stays pinned at the bottom, so nothing is pushed off-screen.
     var body: some View {
+        ScrollView {
         VStack(spacing: SpendLessSpacing.md) {
             // Header
             Text("Let's understand your patterns")
                 .font(SpendLessFont.title2)
                 .foregroundStyle(Color.spendLessTextPrimary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, SpendLessSpacing.md)
                 .padding(.top, SpendLessSpacing.md)
 
             // Section 1: Triggers
@@ -49,6 +55,7 @@ struct AboutYouView: View {
                     }
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, SpendLessSpacing.md)
 
             Divider()
@@ -77,15 +84,20 @@ struct AboutYouView: View {
                     }
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, SpendLessSpacing.md)
-
-            Spacer(minLength: 0)
-
+        }
+        .padding(.bottom, SpendLessSpacing.md)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             PrimaryButton("Continue") {
                 onContinue()
             }
             .padding(.horizontal, SpendLessSpacing.lg)
+            .padding(.top, SpendLessSpacing.sm)
             .padding(.bottom, SpendLessSpacing.lg)
+            .background(Color.warmSand.ignoresSafeArea(edges: .bottom))
         }
     }
 
@@ -298,7 +310,7 @@ struct PsychologyView: View {
                 Spacer()
 
                 LottieAnimationView(animationName: "brain")
-                    .frame(height: 200)
+                    .frame(minHeight: 100, maxHeight: 200) // shrinks on small screens so the text isn't cut off
 
                 VStack(spacing: SpendLessSpacing.md) {
                     Text("This isn't about willpower")
@@ -313,6 +325,8 @@ struct PsychologyView: View {
                         .lineSpacing(4)
                         .padding(.horizontal, SpendLessSpacing.md)
                 }
+                .fixedSize(horizontal: false, vertical: true)
+                .layoutPriority(1)
 
                 // Progress dots (1 of 2)
                 HStack(spacing: SpendLessSpacing.xs) {
@@ -358,7 +372,7 @@ struct FutureYouView: View {
                 Spacer()
 
                 LottieAnimationView(animationName: "futureSelf")
-                    .frame(height: 200)
+                    .frame(minHeight: 100, maxHeight: 200) // shrinks on small screens so the text isn't cut off
 
                 VStack(spacing: SpendLessSpacing.md) {
                     Text("Future you is counting on you")
@@ -373,6 +387,8 @@ struct FutureYouView: View {
                         .lineSpacing(4)
                         .padding(.horizontal, SpendLessSpacing.md)
                 }
+                .fixedSize(horizontal: false, vertical: true)
+                .layoutPriority(1)
 
                 // Progress dots (2 of 2)
                 HStack(spacing: SpendLessSpacing.xs) {
@@ -608,8 +624,9 @@ struct HowItWorksSimpleView: View {
     let onContinue: () -> Void
 
     var body: some View {
+        OnboardingScrollableLayout {
         VStack(spacing: SpendLessSpacing.lg) {
-            Text("How SpendLess works")
+            Text("How Unshop works")
                 .font(SpendLessFont.title2)
                 .foregroundStyle(Color.spendLessTextPrimary)
                 .padding(.top, SpendLessSpacing.lg)
@@ -647,12 +664,14 @@ struct HowItWorksSimpleView: View {
             }
             .padding(.horizontal, SpendLessSpacing.md)
 
-            Spacer()
-
+            Spacer(minLength: SpendLessSpacing.md)
+        }
+        } footer: {
             PrimaryButton("Continue") {
                 onContinue()
             }
             .padding(.horizontal, SpendLessSpacing.lg)
+            .padding(.top, SpendLessSpacing.sm)
             .padding(.bottom, SpendLessSpacing.xl)
         }
     }
@@ -1040,7 +1059,7 @@ struct ReadyView: View {
         }
         .safeAreaInset(edge: .bottom) {
             VStack {
-                PrimaryButton("Start Using SpendLess") {
+                PrimaryButton("Start Using Unshop") {
                     onContinue()
                 }
                 .padding(.horizontal, SpendLessSpacing.lg)

@@ -18,8 +18,9 @@ struct OnboardingPermissionView: View {
 
     var body: some View {
         OnboardingContainer(step: .screenTimeAccess) {
+            OnboardingScrollableLayout {
             VStack(spacing: SpendLessSpacing.lg) {
-                Spacer()
+                Spacer(minLength: 0)
 
                 Image(systemName: "hourglass.circle.fill")
                     .font(.system(size: 80))
@@ -44,7 +45,7 @@ struct OnboardingPermissionView: View {
                         .multilineTextAlignment(.center)
                         .padding(.top, SpendLessSpacing.sm)
 
-                    Text("When you tap \"Grant Access\", iOS will show a permission prompt. If it doesn't appear, you may need to enable it in Settings > Screen Time > SpendLess.")
+                    Text("When you tap \"Grant Access\", iOS will show a permission prompt. If it doesn't appear, you may need to enable it in Settings > Screen Time > Unshop.")
                         .font(SpendLessFont.caption)
                         .foregroundStyle(Color.spendLessTextMuted)
                         .multilineTextAlignment(.center)
@@ -52,12 +53,14 @@ struct OnboardingPermissionView: View {
                 }
                 .padding(.horizontal, SpendLessSpacing.lg)
 
-                Spacer()
-
+                Spacer(minLength: 0)
+            }
+            } footer: {
                 PrimaryButton("Grant Access", icon: "lock.open", isLoading: isRequestingAuth) {
                     requestAuthorization()
                 }
                 .padding(.horizontal, SpendLessSpacing.lg)
+                .padding(.top, SpendLessSpacing.sm)
                 .padding(.bottom, SpendLessSpacing.xl)
             }
         }
@@ -76,7 +79,7 @@ struct OnboardingPermissionView: View {
                 onContinue()
             }
         } message: {
-            Text("To enable Screen Time access:\n\n1. Open Settings\n2. Tap Screen Time\n3. Tap SpendLess\n4. Toggle on \"Allow Family Controls\"\n\nThen return here to continue.")
+            Text("To enable Screen Time access:\n\n1. Open Settings\n2. Tap Screen Time\n3. Tap Unshop\n4. Toggle on \"Allow Family Controls\"\n\nThen return here to continue.")
         }
     }
 
@@ -260,7 +263,7 @@ struct OnboardingAppSelectionView: View {
                 onContinue()
             }
         } message: {
-            Text("To enable Screen Time access:\n\n1. Open Settings\n2. Tap Screen Time\n3. Tap SpendLess\n4. Toggle on \"Allow Family Controls\"\n\nThen return here and tap \"Try Again\".")
+            Text("To enable Screen Time access:\n\n1. Open Settings\n2. Tap Screen Time\n3. Tap Unshop\n4. Toggle on \"Allow Family Controls\"\n\nThen return here and tap \"Try Again\".")
         }
     }
 

@@ -23,7 +23,7 @@ enum ShieldUserAction: String, Codable {
 nonisolated class ShieldActionExtension: ShieldActionDelegate {
     
     // App group for shared data
-    let sharedDefaults = UserDefaults(suiteName: "group.com.spendless.data")
+    let sharedDefaults = UserDefaults(suiteName: "group.Future-Selves.Unshop")
     
     // Settings store for managing shields
     let store = ManagedSettingsStore()
@@ -261,7 +261,7 @@ nonisolated class ShieldActionExtension: ShieldActionDelegate {
         content.userInfo = [
             "type": "shieldRestore",
             "appName": appName,
-            "deepLink": "spendless://dashboard"
+            "deepLink": "unshop://dashboard"
         ]
         
         let trigger = UNTimeIntervalNotificationTrigger(

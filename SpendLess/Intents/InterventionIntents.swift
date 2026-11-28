@@ -17,7 +17,7 @@ struct BreathingInterventionIntent: AppIntent {
     static var title: LocalizedStringResource = "Breathing Exercise"
     
     static var description = IntentDescription(
-        "Opens SpendLess with a calming breathing exercise to help you pause before impulse shopping.",
+        "Opens Unshop with a calming breathing exercise to help you pause before impulse shopping.",
         categoryName: "Wellness"
     )
     
@@ -42,7 +42,7 @@ struct HALTCheckIntent: AppIntent {
     static var title: LocalizedStringResource = "HALT Check"
     
     static var description = IntentDescription(
-        "Opens SpendLess to check if you're Hungry, Angry, Lonely, or Tired — common triggers for impulse shopping.",
+        "Opens Unshop to check if you're Hungry, Angry, Lonely, or Tired — common triggers for impulse shopping.",
         categoryName: "Wellness"
     )
     
@@ -67,7 +67,7 @@ struct GoalReminderIntent: AppIntent {
     static var title: LocalizedStringResource = "Show My Goal"
     
     static var description = IntentDescription(
-        "Opens SpendLess to remind you of your savings goal and commitment.",
+        "Opens Unshop to remind you of your savings goal and commitment.",
         categoryName: "Wellness"
     )
     
@@ -117,7 +117,7 @@ struct FullInterventionIntent: AppIntent {
     static var title: LocalizedStringResource = "Full Intervention"
     
     static var description = IntentDescription(
-        "The complete SpendLess experience: breathing exercise, reflection, and optional item logging.",
+        "The complete Unshop experience: breathing exercise, reflection, and optional item logging.",
         categoryName: "Wellness"
     )
     
@@ -139,10 +139,10 @@ struct FullInterventionIntent: AppIntent {
 @available(iOS 16.0, *)
 struct ConfigurableInterventionIntent: AppIntent {
     
-    static var title: LocalizedStringResource = "SpendLess Intervention"
+    static var title: LocalizedStringResource = "Unshop Intervention"
     
     static var description = IntentDescription(
-        "Opens SpendLess with your chosen intervention style.",
+        "Opens Unshop with your chosen intervention style.",
         categoryName: "Wellness"
     )
     

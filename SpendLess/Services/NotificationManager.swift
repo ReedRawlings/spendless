@@ -142,7 +142,7 @@ final class NotificationManager: NSObject {
         ]
         
         // Deep link to dashboard
-        content.userInfo["deepLink"] = "spendless://dashboard"
+        content.userInfo["deepLink"] = "unshop://dashboard"
         
         // Schedule for 10 minutes from now
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(minutes * 60), repeats: false)
@@ -230,7 +230,7 @@ final class NotificationManager: NSObject {
             "itemID": itemID.uuidString,
             "itemName": itemName,
             "day": 6,
-            "deepLink": "spendless://waitinglist/\(itemID.uuidString)"
+            "deepLink": "unshop://waitinglist/\(itemID.uuidString)"
         ]
         
         // Create trigger for the specific date
@@ -314,7 +314,7 @@ final class NotificationManager: NSObject {
         content.userInfo = [
             "type": "noBuyCheckin",
             "challengeID": challengeID.uuidString,
-            "deepLink": "spendless://nobuy/checkin"
+            "deepLink": "unshop://nobuy/checkin"
         ]
 
         // Schedule at the configured hour daily
@@ -441,9 +441,9 @@ final class NotificationManager: NSObject {
             }
             // Construct deep link if not provided
             if let itemID = userInfo["itemID"] as? String {
-                return "spendless://waitinglist/\(itemID)"
+                return "unshop://waitinglist/\(itemID)"
             }
-            return "spendless://waitinglist"
+            return "unshop://waitinglist"
             
         default:
             return nil
@@ -487,7 +487,7 @@ extension NotificationManager: UNUserNotificationCenterDelegate {
 
             case UNNotificationDefaultActionIdentifier:
                 // User tapped the notification itself - store deep link for navigation
-                let deepLink = "spendless://waitinglist/\(itemID)"
+                let deepLink = "unshop://waitinglist/\(itemID)"
                 let sharedDefaults = UserDefaults(suiteName: AppConstants.appGroupID)
                 sharedDefaults?.set(deepLink, forKey: "pendingNotificationDeepLink")
                 sharedDefaults?.synchronize()

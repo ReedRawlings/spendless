@@ -16,7 +16,7 @@ struct ShortcutsSetupView: View {
     private let steps: [ShortcutsSetupStep] = [
         ShortcutsSetupStep(
             title: "Open Shortcuts",
-            description: "We'll set up an automation that opens SpendLess when you try to open shopping apps.",
+            description: "We'll set up an automation that opens Unshop when you try to open shopping apps.",
             systemImage: "arrow.up.forward.app",
             action: .openShortcuts
         ),
@@ -39,8 +39,8 @@ struct ShortcutsSetupView: View {
             action: nil
         ),
         ShortcutsSetupStep(
-            title: "Add SpendLess Action",
-            description: "Search for 'SpendLess' and select 'My SpendLess Intervention' or your preferred style.",
+            title: "Add Unshop Action",
+            description: "Search for 'Unshop' and select 'Unshop Intervention' or your preferred style.",
             systemImage: "sparkle.magnifyingglass",
             action: nil
         ),

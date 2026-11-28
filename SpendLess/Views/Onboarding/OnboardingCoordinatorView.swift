@@ -165,6 +165,37 @@ struct OnboardingProgressView: View {
     }
 }
 
+// MARK: - Scrollable Layout
+
+/// For onboarding screens whose content can be taller than a small phone (iPhone SE, mini,
+/// Zoomed display, large text). Content is centred when it fits and scrolls when it doesn't;
+/// the footer (the screen's main button) stays pinned at the bottom so it's always reachable.
+struct OnboardingScrollableLayout<Content: View, Footer: View>: View {
+    let content: Content
+    let footer: Footer
+
+    init(@ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer) {
+        self.content = content()
+        self.footer = footer()
+    }
+
+    var body: some View {
+        GeometryReader { geometry in
+            ScrollView {
+                content
+                    .frame(maxWidth: .infinity, minHeight: geometry.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            // Matches the bottom of OnboardingContainer's gradient, so scrolled content
+            // doesn't show through around the button.
+            footer
+                .background(Color.warmSand.ignoresSafeArea(edges: .bottom))
+        }
+    }
+}
+
 // MARK: - Onboarding Container
 
 struct OnboardingContainer<Content: View>: View {

@@ -7,7 +7,7 @@
 //  2. Select "Shield Action Extension"
 //  3. Name it "ShieldActionExtension"
 //  4. Add the FamilyControls entitlement to this target
-//  5. Add App Groups capability with identifier: group.com.spendless.data
+//  5. Add App Groups capability with identifier: group.Future-Selves.Unshop
 //  6. Copy this code into the generated extension file
 //
 //  NOTE: This is a template file. The actual extension must be created
@@ -22,7 +22,7 @@ import Foundation
 nonisolated class ShieldActionExtension: ShieldActionDelegate {
     
     // App group for shared data
-    let sharedDefaults = UserDefaults(suiteName: "group.com.spendless.data")
+    let sharedDefaults = UserDefaults(suiteName: "group.Future-Selves.Unshop")
     
     // Settings store for managing shields
     let store = ManagedSettingsStore()
@@ -90,7 +90,7 @@ nonisolated class ShieldActionExtension: ShieldActionDelegate {
         
         // Open main app to add item to waiting list
         // Note: Deep linking requires URL scheme setup in the main app
-        if let url = URL(string: "spendless://addToWaitingList") {
+        if let url = URL(string: "unshop://addToWaitingList") {
             sharedDefaults?.set(url.absoluteString, forKey: "pendingDeepLink")
         }
         

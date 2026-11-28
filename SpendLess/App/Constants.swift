@@ -14,7 +14,7 @@ enum AppConstants {
     /// - SpendLess.entitlements
     /// - PanicButtonWidgetExtension.entitlements
     /// - All extension entitlements
-    static let appGroupID = "group.com.spendless.data"
+    static let appGroupID = "group.Future-Selves.Unshop"
 
     /// UserDefaults keys used across the app
     enum UserDefaultsKeys {
@@ -30,13 +30,21 @@ enum AppConstants {
     
     /// Product identifiers for App Store subscriptions
     enum ProductIdentifiers {
-        /// Monthly subscription with 4-day trial ($6.99/month)
-        static let monthly = "monthly_699_4daytrial"
-        /// Annual subscription with 4-day trial ($19.99/year)
-        static let annual = "monthly_1999_4daytrial"
+        /// Monthly subscription (price and trial come from App Store Connect)
+        static let monthly = "unshop_pro_monthly"
+        /// Annual subscription (price and trial come from App Store Connect)
+        static let annual = "unshop_pro_annual"
         
         /// All product identifiers for fetching from App Store
         static let all: Set<String> = [monthly, annual]
+    }
+
+    // MARK: - Legal
+
+    /// Shown on the paywall and in Settings (App Review guideline 3.1.2 requires both on the paywall)
+    enum LegalURLs {
+        static let privacyPolicy = URL(string: "https://yourfutureself.is/privacy")!
+        static let termsOfUse = URL(string: "https://yourfutureself.is/terms")!
     }
 
     // MARK: - Screenshot Mode Configuration

@@ -12,7 +12,7 @@ import WidgetKit
 // MARK: - Shared Keys for Communication with Main App
 
 private enum ControlWidgetKeys {
-    static let suiteName = "group.com.spendless.data"
+    static let suiteName = "group.Future-Selves.Unshop"
     static let pendingPanicAction = "pendingPanicAction"
 }
 
@@ -21,7 +21,7 @@ private enum ControlWidgetKeys {
 struct PanicButtonWidgetControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(
-            kind: "Future-Selves.SpendLess.PanicButtonControl"
+            kind: "Future-Selves.Unshop.PanicButtonControl"
         ) {
             ControlWidgetButton(action: OpenPanicButtonIntent()) {
                 Label("Breathe", systemImage: "wind")
@@ -36,7 +36,7 @@ struct PanicButtonWidgetControl: ControlWidget {
 
 struct OpenPanicButtonIntent: AppIntent {
     static let title: LocalizedStringResource = "Feeling Tempted"
-    static let description = IntentDescription("Opens SpendLess to help you pause and breathe.")
+    static let description = IntentDescription("Opens Unshop to help you pause and breathe.")
     static let openAppWhenRun: Bool = true
 
     @MainActor

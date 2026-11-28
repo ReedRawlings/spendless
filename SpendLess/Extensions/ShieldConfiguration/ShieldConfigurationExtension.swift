@@ -7,7 +7,7 @@
 //  2. Select "Shield Configuration Extension"
 //  3. Name it "ShieldConfigurationExtension"
 //  4. Add the FamilyControls entitlement to this target
-//  5. Add App Groups capability with identifier: group.com.spendless.data
+//  5. Add App Groups capability with identifier: group.Future-Selves.Unshop
 //  6. Copy this code into the generated extension file
 //
 //  NOTE: This is a template file. The actual extension must be created
@@ -22,7 +22,7 @@ import UIKit
 nonisolated class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     
     // App group for shared data
-    let sharedDefaults = UserDefaults(suiteName: "group.com.spendless.data")
+    let sharedDefaults = UserDefaults(suiteName: "group.Future-Selves.Unshop")
     
     // MARK: - Shield Configuration
     

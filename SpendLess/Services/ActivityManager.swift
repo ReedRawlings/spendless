@@ -49,7 +49,9 @@ final class ActivityManager {
         )
         
         do {
-            let content = ActivityContent(state: contentState, staleDate: nil)
+            // staleDate = endTime lets the system flip the UI to "shield is back" even if the
+            // app is suspended when the session ends (the countdown itself ticks on its own).
+            let content = ActivityContent(state: contentState, staleDate: endTime)
             let activity = try Activity<TemporaryAccessAttributes>.request(
                 attributes: attributes,
                 content: content,
@@ -108,20 +110,13 @@ final class ActivityManager {
     private func startUpdateTimer(endTime: Date) {
         updateTimer?.invalidate()
         
-        // Update every second
-        updateTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
-            guard let self = self else { return }
-            
-            let timeRemaining = endTime.timeIntervalSinceNow
-            
+        // The widget's Text(timerInterval:) counts down by itself, so no per-second updates.
+        // Just end the activity at endTime if the app is still running then; if it's suspended,
+        // staleDate shows the finished state and ShieldSessionManager cleans up on next launch.
+        let delay = max(0, endTime.timeIntervalSinceNow)
+        updateTimer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { [weak self] _ in
             Task { @MainActor in
-                if timeRemaining <= 0 {
-                    // Session expired, end activity
-                    self.endActivity()
-                } else {
-                    // Update activity with current time
-                    self.updateActivity(endTime: endTime)
-                }
+                self?.endActivity()
             }
         }
     }

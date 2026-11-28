@@ -47,7 +47,7 @@ struct LeadMagnetSuccessView: View {
             Spacer()
             
             // Continue button
-            PrimaryButton("Continue to SpendLess") {
+            PrimaryButton("Continue to Unshop") {
                 onContinue()
             }
             .padding(.horizontal, SpendLessSpacing.lg)
